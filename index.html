@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFEVAC | L'innovation au cœur de vos événements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A646;
+            --orange: #E67E22;
+            --black: #111111;
+            --white: #FFFFFF;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Helpers */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--white);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline-gold {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: transparent;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background-color: var(--black);
+            padding: 15px 5%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(17, 17, 17, 0.7), rgba(17, 17, 17, 0.9)), url('hero-bg.jpg') center/cover;
+            color: var(--white);
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-logo-img {
+            max-width: 250px;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Qui sommes-nous */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .icon-box {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(201, 166, 70, 0.2);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .icon-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--gold);
+        }
+
+        .icon-box svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .icon-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            font-family: var(--font-body);
+        }
+
+        /* Services */
+        .services {
+            background-color: #f9f9f9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background-color: var(--gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-card:hover h3, .service-card:hover p {
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        /* Realisations */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(45deg, var(--orange), var(--gold));
+        }
+
+        .pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+            opacity: 0.5;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(17,17,17,0.9), transparent);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            bottom: 0;
+        }
+
+        .portfolio-overlay h4 {
+            color: var(--gold);
+            margin-bottom: 5px;
+            font-family: var(--font-body);
+        }
+
+        /* Pourquoi nous choisir */
+        .why-us {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .why-us .section-title {
+            color: var(--white);
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .why-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .why-point-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .why-point-content h4 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .why-point-content p {
+            color: #cccccc;
+            font-size: 0.95rem;
+        }
+
+        /* Temoignages */
+        .testimonials {
+            background-color: #f9f9f9;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: rgba(201, 166, 70, 0.2);
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-info h5 {
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+
+        .author-info span {
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(201, 166, 70, 0.2);
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--gold);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--gold);
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.8rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--black);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 20px;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: -1;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger svg {
+                width: 30px;
+                height: 30px;
+                fill: var(--white);
+            }
+
+            .hero h1 { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; }
+            .section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">AFEVAC</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#a-propos">À Propos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger">
+            <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="accueil">
+        <img src="logo-afevac.jpg" alt="AFEVAC Logo" class="hero-logo-img animate-on-scroll">
+        <h1 class="animate-on-scroll">AFEVAC - L'innovation au cœur de vos événements</h1>
+        <p class="animate-on-scroll">L'excellence de l'organisation événementielle en Afrique. Nous transformons vos visions en expériences inoubliables, avec professionnalisme et créativité.</p>
+        <div class="hero-buttons animate-on-scroll">
+            <a href="#contact" class="btn btn-gold">Demander un devis</a>
+            <a href="#realisations" class="btn btn-outline-gold">Voir nos réalisations</a>
+        </div>
+    </header>
+
+    <!-- À Propos -->
+    <section class="section" id="a-propos">
+        <div class="about-grid">
+            <div class="about-text animate-on-scroll">
+                <h2 class="section-title" style="text-align: left;">Qui sommes-nous ?</h2>
+                <p>AFEVAC est votre partenaire privilégié pour la conception, la planification et l'exécution d'événements d'envergure sur le continent africain. Forts d'une équipe passionnée et expérimentée, nous mettons un point d'honneur à sublimer chaque détail de vos projets.</p>
+                <p>Notre mission est de promouvoir l'excellence africaine à travers des événements qui marquent les esprits, favorisent les échanges et stimulent la croissance de vos organisations.</p>
+                <div class="about-icons">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <h4>Innovation</h4>
+                    </div>
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <h4>Expertise Africaine</h4>
+                    </div>
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <h4>Excellence Événementielle</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image animate-on-scroll">
+                <div style="height: 500px; background: linear-gradient(45deg, var(--black), var(--gold)); border-radius: 8px; position: relative; overflow: hidden;">
+                    <div class="pattern-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section services" id="services">
+        <h2 class="section-title animate-on-scroll">Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll">
+                <h3>Conférences</h3>
+                <p>Organisation de conférences professionnelles avec gestion des intervenants, de la logistique et de la technique.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <h3>Événements d'Entreprise</h3>
+                <p>Team buildings, séminaires et retraites d'entreprise conçus pour renforcer la cohésion de vos équipes.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <h3>Forums</h3>
+                <p>Création d'espaces d'échanges et de débats B2B et B2C favorisant le networking de haut niveau.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <h3>Lancements de Produits</h3>
+                <p>Mises en scène spectaculaires pour dévoiler vos nouvelles offres et marquer les esprits de votre cible.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <h3>Galas & Dîners</h3>
+                <p>Soirées de prestige alliant gastronomie, divertissement et élégance pour célébrer vos réussites.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section class="section" id="realisations">
+        <h2 class="section-title animate-on-scroll">Nos Réalisations</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item animate-on-scroll">
+                <div class="pattern-overlay"></div>
+                <div class="portfolio-overlay">
+                    <h4>Sommet de l'Innovation</h4>
+                    <p>Conférence Panafricaine - 2000 participants</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="pattern-overlay" style="background-image: radial-gradient(var(--black) 2px, transparent 2px); background-size: 20px 20px;"></div>
+                <div class="portfolio-overlay">
+                    <h4>Gala des Décideurs</h4>
+                    <p>Soirée de prestige - 500 invités</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="pattern-overlay" style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(201,166,70,0.2) 10px, rgba(201,166,70,0.2) 20px);"></div>
+                <div class="portfolio-overlay">
+                    <h4>Lancement TechFlow</h4>
+                    <p>Showcase Produit - Diffusion live 10k+</p>
+                </div>
+            </div>
+            <div class="portfolio-item animate-on-scroll">
+                <div class="pattern-overlay"></div>
+                <div class="portfolio-overlay">
+                    <h4>Forum Économique</h4>
+                    <p>Rencontres B2B - 3 jours d'échanges</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pourquoi nous choisir -->
+    <section class="section why-us">
+        <h2 class="section-title animate-on-scroll">Pourquoi Nous Choisir ?</h2>
+        <div class="why-us-grid">
+            <div class="why-point animate-on-scroll">
+                <div class="why-point-number">01</div>
+                <div class="why-point-content">
+                    <h4>Savoir-faire Local et International</h4>
+                    <p>Une compréhension profonde des dynamiques locales combinée aux standards internationaux de l'événementiel.</p>
+                </div>
+            </div>
+            <div class="why-point animate-on-scroll">
+                <div class="why-point-number">02</div>
+                <div class="why-point-content">
+                    <h4>Approche Sur-Mesure</h4>
+                    <p>Chaque événement est unique. Nous concevons des solutions personnalisées qui reflètent parfaitement votre identité.</p>
+                </div>
+            </div>
+            <div class="why-point animate-on-scroll">
+                <div class="why-point-number">03</div>
+                <div class="why-point-content">
+                    <h4>Réseau de Partenaires d'Excellence</h4>
+                    <p>Accès exclusif aux meilleurs lieux, traiteurs, techniciens et prestataires à travers le continent.</p>
+                </div>
+            </div>
+            <div class="why-point animate-on-scroll">
+                <div class="why-point-number">04</div>
+                <div class="why-point-content">
+                    <h4>Engagement RSE</h4>
+                    <p>Des événements éco-responsables favorisant l'inclusion sociale et minimisant l'impact environnemental.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="section testimonials">
+        <h2 class="section-title animate-on-scroll">Ils Nous Font Confiance</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card animate-on-scroll">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">L'équipe d'AFEVAC a su capturer l'essence de notre marque pour notre lancement de produit. Une exécution sans faille du début à la fin.</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h5>Marie K.</h5>
+                        <span>Directrice Marketing, TechAfric</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Un niveau de professionnalisme rare. Notre forum économique annuel n'a jamais été aussi bien orchestré et apprécié par nos partenaires.</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h5>Jean-Paul T.</h5>
+                        <span>Président de la Chambre de Commerce</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Créativité, réactivité et rigueur. AFEVAC a transformé notre gala de charité en une soirée magique et mémorable. Merci pour tout.</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h5>Fatou D.</h5>
+                        <span>Fondatrice, ONG Espoir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <h2 class="section-title animate-on-scroll">Parlons de Votre Projet</h2>
+        <div class="contact-grid">
+            <div class="contact-form animate-on-scroll">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Votre Nom Complet" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Nom de l'Entreprise">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Adresse Email" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-control" required>
+                            <option value="" disabled selected>Type d'événement</option>
+                            <option value="conference">Conférence</option>
+                            <option value="corporate">Événement d'entreprise</option>
+                            <option value="forum">Forum</option>
+                            <option value="launch">Lancement de produit</option>
+                            <option value="gala">Gala</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Décrivez votre projet et vos attentes..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%;">Envoyer la demande</button>
+                </form>
+            </div>
+            <div class="contact-info animate-on-scroll">
+                <h3>Nos Coordonnées</h3>
+                <p style="margin-bottom: 30px;">Prêt à donner vie à votre événement ? Contactez-nous dès aujourd'hui pour discuter de vos besoins spécifiques.</p>
+                
+                <div class="info-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>Quartier des Affaires, Abidjan, Côte d'Ivoire</span>
+                </div>
+                <div class="info-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>+225 00 00 00 00 00</span>
+                </div>
+                <div class="info-item">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span>contact@afevac-events.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">AFEVAC</div>
+                <p style="color: #aaa; margin-bottom: 20px;">L'innovation au cœur de vos événements en Afrique. Créateurs d'expériences mémorables.</p>
+                <div class="social-links">
+                    <a href="#"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h7v-7h-2v-3h2V8.5c0-2.2 1.3-3.4 3.2-3.4.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.3V11h2.2l-.4 3h-1.8v7h4c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></a>
+                    <a href="#"><svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.05c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg></a>
+                    <a href="#"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+                    <a href="#"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                </div>
+            </div>
+            <div>
+                <h4>Liens Rapides</h4>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#a-propos">À Propos</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Conférences</a></li>
+                    <li><a href="#services">Événements d'Entreprise</a></li>
+                    <li><a href="#services">Forums B2B/B2C</a></li>
+                    <li><a href="#services">Lancements de Produits</a></li>
+                    <li><a href="#services">Galas & Dîners</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AFEVAC. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70, // Adjust for navbar height
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
